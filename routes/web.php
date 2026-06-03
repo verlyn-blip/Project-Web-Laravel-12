@@ -8,6 +8,9 @@ Route::get('/', function () {
     // return "halo nama aku verlyn";
 });
 
+Route::get('/masyarakat/{masyarakat}',
+[MasyarakatController::class,'show']);
+
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

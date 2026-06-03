@@ -21,6 +21,15 @@ class MasyarakatController extends Controller
     return view('Masyarakat.create');
     }
 
+    public function show(Masyarakat $masyarakat): Masyarakat
+    {
+      $masyarakat = Masyarakat::with('keluhans')->where('id',
+          $masyarakat->id)->first();
+
+      $keluhan = Keluhan::with('pelapor')->where('masyarakat_id', 
+          $masyarakat->id)->first();
+    }
+
      public function store(Request $request)
     {
     $request->validate([
